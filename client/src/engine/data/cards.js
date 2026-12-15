@@ -1,0 +1,70 @@
+export const CARDS = {
+  strike: {
+    id: 'strike',
+    name: '올리브 몽둥이 타격',
+    cost: 1,
+    type: 'attack',
+    description: '피해를 6 줍니다.',
+    effects: [{ op: 'damage', amount: 6 }],
+  },
+  heavy_club: {
+    id: 'heavy_club',
+    name: '대지 분쇄 강타',
+    cost: 2,
+    type: 'attack',
+    description: '피해를 13 줍니다.',
+    effects: [{ op: 'damage', amount: 13 }],
+  },
+  defend: {
+    id: 'defend',
+    name: '방패 굳히기',
+    cost: 1,
+    type: 'skill',
+    description: '방어도를 6 얻습니다.',
+    effects: [{ op: 'block', amount: 6 }],
+  },
+  torch_slash: {
+    id: 'torch_slash',
+    name: '횃불 베기',
+    cost: 1,
+    type: 'attack',
+    description: '피해를 5 주고 화염(재생 억제) 2를 부여합니다.',
+    effects: [
+      { op: 'damage', amount: 5 },
+      { op: 'apply_status', target: 'enemy', status: 'burn', amount: 2 },
+    ],
+  },
+  athena_insight: {
+    id: 'athena_insight',
+    name: '아테나의 통찰',
+    cost: 1,
+    type: 'skill',
+    description: '방어도를 4 얻고 카드를 1장 뽑습니다.',
+    effects: [
+      { op: 'block', amount: 4 },
+      { op: 'draw', amount: 1 },
+    ],
+  },
+  venom_strike: {
+    id: 'venom_strike',
+    name: '독침 일격',
+    cost: 1,
+    type: 'attack',
+    description: '피해를 4 주고 독 3을 부여합니다.',
+    effects: [
+      { op: 'damage', amount: 4 },
+      { op: 'apply_status', target: 'enemy', status: 'poison', amount: 3 },
+    ],
+  },
+  heracles_roar: {
+    id: 'heracles_roar',
+    name: '반신의 함성',
+    cost: 0,
+    type: 'skill',
+    description: '적에게 약화 1을 부여하고 카드를 1장 뽑습니다.',
+    effects: [
+      { op: 'apply_status', target: 'enemy', status: 'weak', amount: 1 },
+      { op: 'draw', amount: 1 },
+    ],
+  },
+};
