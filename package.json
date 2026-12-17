@@ -1,0 +1,11 @@
+{
+  "name": "heracles-deckbuilder",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Heracles 12 Labors turn-based deckbuilding roguelike",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build"
+  }
+}
