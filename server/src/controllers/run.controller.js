@@ -1,29 +1,32 @@
 // server/src/controllers/run.controller.js
 import {
+  listRunsByUser,
   saveRunState,
   getRunById,
   listClearRecords,
 } from '../services/run.service.js';
 
+export async function listRuns(req, res, next) {
+  try {
+    const runs = await listRunsByUser(req.userId, req.query.limit);
+    res.status(200).json({ runs });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function postRunState(req, res, next) {
   try {
-    const result = await saveRunState(req.body);
+    const result = await saveRunState(req.body, req.userId);
     res.status(200).json(result);
   } catch (err) {
-    if (err.message === 'INVALID_RUN_STATE') {
-      return res.status(400).json({ message: '유효한 runState 객체가 필요합니다.' });
-    }
     next(err);
   }
 }
 
 export async function getRun(req, res, next) {
   try {
-    const runId = Number(req.params.id);
-    if (!Number.isInteger(runId) || runId <= 0) {
-      return res.status(400).json({ message: '잘못된 런 ID입니다.' });
-    }
-    const run = await getRunById(runId);
+    const run = await getRunById(req.params.id, req.userId);
     res.status(200).json({ run });
   } catch (err) {
     next(err);
@@ -32,7 +35,11 @@ export async function getRun(req, res, next) {
 
 export async function getClearRecords(req, res, next) {
   try {
-    const records = await listClearRecords(req.query.limit);
+    const mine = req.query.mine === '1';
+    const records = await listClearRecords({
+      limit: req.query.limit,
+      userId: mine ? req.userId : null,
+    });
     res.status(200).json({ records });
   } catch (err) {
     next(err);
