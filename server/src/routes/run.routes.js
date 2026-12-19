@@ -1,6 +1,7 @@
 // server/src/routes/run.routes.js
 import { Router } from 'express';
 import {
+  listRuns,
   postRunState,
   getRun,
   getClearRecords,
@@ -8,6 +9,7 @@ import {
 
 const router = Router();
 
+router.get('/', listRuns);
 router.post('/', postRunState);
 router.get('/records', getClearRecords);
 router.get('/:id', getRun);
