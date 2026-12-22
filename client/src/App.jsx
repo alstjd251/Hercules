@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { authApi, gameApi, AuthRequiredError } from './api/gameApi';
+import { createNewRun } from './engine/runEngine';
 import LoginView from './components/LoginView';
+import BattleBoard from './components/BattleBoard';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -8,6 +10,7 @@ export default function App() {
 
   const [savedRuns, setSavedRuns] = useState([]);
   const [runsLoading, setRunsLoading] = useState(false);
+  const [savingRun, setSavingRun] = useState(false);
   const [activeRunId, setActiveRunId] = useState('');
   const [manualRunId, setManualRunId] = useState('');
   const [activeRunState, setActiveRunState] = useState(null);
@@ -18,6 +21,7 @@ export default function App() {
   const resetToLoggedOut = useCallback((message = '') => {
     setUser(null);
     setSavedRuns([]);
+    setSavingRun(false);
     setActiveRunId('');
     setManualRunId('');
     setActiveRunState(null);
@@ -121,6 +125,62 @@ export default function App() {
     }
   }
 
+  // 새 런 생성 및 DB 저장
+  async function handleStartNewRun() {
+    setUiError('');
+    setUiMessage('');
+    const initialRunState = createNewRun(0);
+
+    try {
+      const data = await gameApi.saveRun({
+        playerName: user.nickname || user.username,
+        runState: initialRunState,
+      });
+      const createdRun = data?.run;
+      if (createdRun) {
+        setActiveRunId(String(createdRun.id));
+        setManualRunId(String(createdRun.id));
+        setActiveRunState(createdRun.state_snapshot || initialRunState);
+        await fetchMyRuns();
+        setUiMessage(`새 런 #${createdRun.id} 시작!`);
+      }
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        resetToLoggedOut('세션이 만료되었습니다. 다시 로그인해 주세요.');
+        return;
+      }
+      setUiError(err.message || '새 런을 시작하지 못했습니다.');
+    }
+  }
+
+  // 현재 런 진행 상태 저장
+  async function handleSaveRun(nextRunState) {
+    if (!activeRunId) return;
+    setSavingRun(true);
+    setUiError('');
+    try {
+      const data = await gameApi.saveRun({
+        runId: Number(activeRunId),
+        playerName: user.nickname || user.username,
+        runState: nextRunState,
+      });
+      const savedRun = data?.run;
+      if (savedRun) {
+        setActiveRunState(savedRun.state_snapshot || nextRunState);
+        await fetchMyRuns();
+        setUiMessage(`Run #${savedRun.id} 저장 완료`);
+      }
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        resetToLoggedOut('세션이 만료되었습니다. 다시 로그인해 주세요.');
+        return;
+      }
+      setUiError(err.message || '런 저장에 실패했습니다.');
+    } finally {
+      setSavingRun(false);
+    }
+  }
+
   if (authChecking) {
     return (
       <div className="app-loading">
@@ -180,6 +240,9 @@ export default function App() {
           <button type="button" onClick={fetchMyRuns} disabled={runsLoading}>
             목록 새로고침
           </button>
+          <button type="button" onClick={handleStartNewRun} disabled={savingRun}>
+            새 런 시작
+          </button>
         </div>
 
         <form
@@ -203,25 +266,13 @@ export default function App() {
       {uiError && <p className="error-message">{uiError}</p>}
 
       <main className="game-container">
-        {/*
-          기존 게임 화면 컴포넌트가 있다면 아래처럼 연결하시면 됩니다.
-          <GameBoard
-            runId={activeRunId}
-            initialRunState={activeRunState}
-            onSaved={(savedRun) => {
-              setActiveRunId(String(savedRun.id));
-              fetchMyRuns();
-            }}
-            onAuthExpired={() => resetToLoggedOut('세션이 만료되었습니다. 다시 로그인해 주세요.')}
-          />
-        */}
-        <p>
-          현재 선택된 런:{' '}
-          {activeRunId ? `#${activeRunId}` : '없음 (새 런 시작 가능)'}
-        </p>
-        {activeRunState && (
-          <pre>{JSON.stringify(activeRunState, null, 2)}</pre>
-        )}
+        <BattleBoard
+          runId={activeRunId}
+          initialRunState={activeRunState}
+          onSaveRun={handleSaveRun}
+          onRestartNewRun={handleStartNewRun}
+          saving={savingRun}
+        />
       </main>
     </div>
   );
