@@ -63,4 +63,8 @@ export const gameApi = {
     if (mine) query.set('mine', '1');
     return request(`/api/runs/records?${query.toString()}`, { method: 'GET' });
   },
+  deleteRun: (runId) =>
+    request(`/api/runs/${encodeURIComponent(runId)}`, {
+      method: 'DELETE',
+    }),
 };

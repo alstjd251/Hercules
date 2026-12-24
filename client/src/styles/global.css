@@ -1,0 +1,581 @@
+:root {
+  --bg-parchment: #ebd0a2;
+  --bg-parchment-deep: #e1be86;
+  --bg-input: #f2dcb6;
+  --ink-obsidian: #14110f;
+  --ink-muted: #5a4c3b;
+  --accent-bronze: #8b5a2b;
+  --danger-crimson: #8f1d1d;
+  --success-olive: #2f5d3a;
+  --font-display: 'Cinzel', 'Gowun Batang', Georgia, serif;
+  --font-kr-serif: 'Gowun Batang', 'Batang', serif;
+  --font-body: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg-parchment);
+  color: var(--ink-obsidian);
+  font-family: var(--font-body);
+}
+
+/* 로그인 래퍼 및 UX Pilot 카드 스타일 */
+.app-auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at 50% 20%, #3b2a1d 0%, #1d140e 72%);
+}
+
+.app-auth-wrapper .auth-error {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--danger-crimson);
+  background: #f7d9d4;
+  color: var(--danger-crimson);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg-parchment);
+  border: 3px solid var(--ink-obsidian);
+  border-left: 8px solid #2a1b10;
+  padding: 40px 28px 24px;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--ink-obsidian) 0 8px,
+      var(--bg-parchment) 8px 14px
+    );
+  border-bottom: 2px solid var(--ink-obsidian);
+}
+
+.auth-hero {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.auth-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  color: var(--ink-obsidian);
+}
+
+/* 그리스어 부제: 고전 석판 느낌 */
+.auth-greek {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+.auth-title {
+  margin: 2px 0 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+}
+
+/* 한국어 타이틀·전투 과업 제목: 판타지 명조 */
+.auth-title,
+.battle-meta h2,
+.combatant h3,
+.reward-modal h3 {
+  font-family: var(--font-kr-serif);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* 카드 이름·버튼은 살짝 각진 힘만 주기 */
+.hand-card-name,
+.auth-submit-btn {
+  font-family: var(--font-kr-serif);
+}
+
+.auth-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.auth-tabs button {
+  height: 40px;
+  border: 2px solid var(--ink-obsidian);
+  background: var(--bg-input);
+  color: var(--ink-obsidian);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-tabs button.active {
+  background: var(--ink-obsidian);
+  color: var(--bg-parchment);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.auth-field > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.auth-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--bg-input);
+  border: 2.5px solid var(--ink-obsidian);
+  color: var(--ink-obsidian);
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-field input:focus {
+  background: #f8e8cb;
+  box-shadow: inset 0 0 0 1px var(--ink-obsidian);
+}
+
+.auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 14px;
+  font-size: 13px;
+}
+
+.auth-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.auth-remember input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink-obsidian);
+}
+
+.auth-helper-note {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 50px;
+  border: 2px solid var(--ink-obsidian);
+  background: var(--ink-obsidian);
+  color: var(--bg-parchment);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+  background: #2b241f;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.auth-link-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-obsidian);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 17, 15, 0.25);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+/* 상태/에러 메시지 */
+.error-message {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--danger-crimson);
+  background: #f7d9d4;
+  color: var(--danger-crimson);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.status-message {
+  margin: 8px 16px;
+  padding: 10px 12px;
+  border: 2px solid var(--success-olive);
+  background: #dcebd9;
+  color: var(--success-olive);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* 메인 앱 셸 */
+.app-shell {
+  min-height: 100vh;
+  background: var(--bg-parchment);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--bg-parchment-deep);
+  border-bottom: 3px solid var(--ink-obsidian);
+}
+
+.user-badge {
+  margin-left: 10px;
+  padding: 3px 8px;
+  border: 1.5px solid var(--ink-obsidian);
+  background: var(--bg-input);
+  font-size: 13px;
+}
+
+.run-toolbar {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--ink-obsidian);
+  background: #e6c58e;
+}
+
+.run-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 280px;
+  max-width: 380px;
+  flex: 1 1 280px;
+}
+
+.app-shell .run-select-box {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-input);
+  color: var(--ink-obsidian);
+  border: 2px solid var(--ink-obsidian);
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: left;
+  box-shadow: none;
+}
+
+.app-shell .run-select-box:hover:not(:disabled) {
+  background: #f8e8cb;
+}
+
+.run-select-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-select-caret {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink-obsidian);
+  flex-shrink: 0;
+}
+
+.run-select-popover {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--bg-input);
+  border: 2px solid var(--ink-obsidian);
+  box-shadow: 0 4px 10px rgba(20, 17, 15, 0.22);
+}
+
+.run-select-empty {
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.run-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  font-size: 14px;
+  color: var(--ink-obsidian);
+  cursor: pointer;
+  user-select: none;
+}
+
+.run-select-option + .run-select-option {
+  border-top: 1px solid rgba(20, 17, 15, 0.14);
+}
+
+.run-select-option:hover {
+  background: var(--bg-parchment-deep);
+}
+
+.run-select-option.is-selected {
+  background: #2f5fa7;
+  color: #ffffff;
+}
+
+.run-select-option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell .run-select-delete {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.run-select-option.is-selected .run-select-delete {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.app-shell .run-select-delete:hover:not(:disabled) {
+  background: var(--danger-crimson);
+  color: #ffffff;
+  border-color: var(--danger-crimson);
+}
+
+.run-selector,
+.run-manual-load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+.app-shell button {
+  padding: 8px 12px;
+  border: 2px solid var(--ink-obsidian);
+  background: var(--ink-obsidian);
+  color: var(--bg-parchment);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-shell button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-shell select,
+.app-shell input {
+  padding: 8px 10px;
+  border: 2px solid var(--ink-obsidian);
+  background: var(--bg-input);
+  color: var(--ink-obsidian);
+}
+
+/* 전투 보드 & 손패 */
+.game-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.battle-board {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.battle-meta,
+.combatant,
+.hand-bar,
+.combat-logs {
+  background: var(--bg-parchment-deep);
+  border: 2.5px solid var(--ink-obsidian);
+  padding: 16px;
+  box-shadow: 4px 4px 0 var(--ink-obsidian);
+}
+
+.battle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.combat-arena {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.relic-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.relic-tag {
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink-obsidian);
+  background: var(--bg-input);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hand-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.hand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  background: var(--bg-input) !important;
+  color: var(--ink-obsidian) !important;
+}
+
+.hand-card.unaffordable {
+  opacity: 0.55;
+}
+
+/* 보상 모달 */
+.reward-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 17, 15, 0.72);
+}
+
+.reward-modal {
+  width: 100%;
+  max-width: 640px;
+  padding: 24px;
+  background: var(--bg-parchment);
+  border: 3px solid var(--ink-obsidian);
+  box-shadow: 8px 8px 0 var(--ink-obsidian);
+}
+
+.reward-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}

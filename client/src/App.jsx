@@ -3,6 +3,8 @@ import { authApi, gameApi, AuthRequiredError } from './api/gameApi';
 import { createNewRun } from './engine/runEngine';
 import LoginView from './components/LoginView';
 import BattleBoard from './components/BattleBoard';
+import './styles/global.css';
+import RunSelectDropdown from './components/RunSelectDropdown';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -181,6 +183,38 @@ export default function App() {
     }
   }
 
+  // 저장 런 삭제
+  const [deletingRunId, setDeletingRunId] = useState('');
+
+  async function handleDeleteRun(runId) {
+    const targetId = String(runId || '').trim();
+    if (!targetId || deletingRunId) return;
+
+    if (!window.confirm(`Run #${targetId}을(를) 삭제할까요?`)) return;
+
+    setDeletingRunId(targetId);
+    setUiError('');
+    setUiMessage('');
+    try {
+      await gameApi.deleteRun(targetId);
+      if (String(activeRunId) === targetId) {
+        setActiveRunId('');
+        setManualRunId('');
+        setActiveRunState(null);
+      }
+      await fetchMyRuns();
+      setUiMessage(`Run #${targetId} 삭제 완료`);
+    } catch (err) {
+      if (err instanceof AuthRequiredError) {
+        resetToLoggedOut('세션이 만료되었습니다. 다시 로그인해 주세요.');
+        return;
+      }
+      setUiError(err.message || `Run #${targetId} 삭제에 실패했습니다.`);
+    } finally {
+      setDeletingRunId('');
+    }
+  }
+
   if (authChecking) {
     return (
       <div className="app-loading">
@@ -214,29 +248,17 @@ export default function App() {
 
       <section className="run-toolbar">
         <div className="run-selector">
-          <label htmlFor="saved-run-select">내 저장 런</label>
-          <select
-            id="saved-run-select"
-            value={activeRunId}
-            onChange={(e) => {
-              const selectedId = e.target.value;
+          <label>내 저장 런</label>
+          <RunSelectDropdown
+            runs={savedRuns}
+            activeRunId={activeRunId}
+            loading={runsLoading}
+            onSelect={(selectedId) => {
               setActiveRunId(selectedId);
-              if (selectedId) {
-                handleLoadRun(selectedId);
-              }
+              handleLoadRun(selectedId);
             }}
-            disabled={runsLoading}
-          >
-            <option value="">
-              {runsLoading ? '목록 불러오는 중...' : '저장된 런 선택'}
-            </option>
-            {savedRuns.map((run) => (
-              <option key={run.id} value={run.id}>
-                #{run.id} · 과업 {Number(run.labor_index ?? 0) + 1} · {run.run_status} · HP{' '}
-                {run.player_hp}/{run.player_max_hp}
-              </option>
-            ))}
-          </select>
+            onDelete={handleDeleteRun}
+          />
           <button type="button" onClick={fetchMyRuns} disabled={runsLoading}>
             목록 새로고침
           </button>
